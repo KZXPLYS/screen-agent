@@ -1,0 +1,14 @@
+# 密钥，绝不提交
+.env
+
+# 运行时产生的截图和日志
+data/
+
+# 装在项目文件夹里的第三方软件（例如 PokerTH），体积大，不进版本库
+tools/
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/

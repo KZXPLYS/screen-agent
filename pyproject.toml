@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "screen-agent"
+version = "0.1.0"
+description = "通用的屏幕区域 agent：定时截取选中区域，交给大模型，本地换算坐标后执行动作"
+requires-python = ">=3.12"
+dependencies = [
+    "mss",        # 截图
+    "pillow",     # 图片缩放与保存
+    "pywin32",    # 找窗口、后台点击
+    "anthropic",  # Claude 官方 SDK
+    "python-dotenv",  # 从 .env 文件读取密钥
+    "pokerkit",  # 扑克引擎：发牌、下注规则、比牌
+]
+
+[project.optional-dependencies]
+# 训练模型时才需要。显卡版要从 PyTorch 自己的下载地址安装，命令见 README
+train = ["torch", "numpy"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
